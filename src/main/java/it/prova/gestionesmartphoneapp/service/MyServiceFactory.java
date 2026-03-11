@@ -16,11 +16,12 @@ public class MyServiceFactory {
 		return appServiceInstance;
 	}
 
-	public static SmartphoneService getSmartphoneServiceInstance() {
+	public static SmartphoneService getSmartphoneServiceInstance(){
 		if (smartphoneServiceInstance == null)
 			smartphoneServiceInstance = new SmartphoneServiceImpl();
 
 		smartphoneServiceInstance.setSmartphoneDAO(MyDaoFactory.getSmartphoneDAOInstance());
+		smartphoneServiceInstance.setAppDAO(MyDaoFactory.getAppDAOInstance());
 
 		return smartphoneServiceInstance;
 	}

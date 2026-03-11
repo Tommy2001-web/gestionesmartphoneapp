@@ -13,14 +13,14 @@ public class AppServiceImpl implements AppService {
 
     @Override
     public List<App> listAll() throws Exception {
-        // questo è come una connection
+
         EntityManager entityManager = EntityManagerUtil.getEntityManager();
 
         try {
-            // uso l'injection per il dao
+
             appDAO.setEntityManager(entityManager);
 
-            // eseguo quello che realmente devo fare
+
             return appDAO.findAll();
         } catch (Exception e) {
             e.printStackTrace();
@@ -32,14 +32,14 @@ public class AppServiceImpl implements AppService {
 
     @Override
     public App caricaSingoloElemento(Long id) throws Exception {
-        // questo è come una connection
+
         EntityManager entityManager = EntityManagerUtil.getEntityManager();
 
         try {
-            // uso l'injection per il dao
+
             appDAO.setEntityManager(entityManager);
 
-            // eseguo quello che realmente devo fare
+
             return appDAO.findById(id);
 
         } catch (Exception e) {
@@ -53,17 +53,17 @@ public class AppServiceImpl implements AppService {
 
     @Override
     public void aggiorna(App appInstance) throws Exception {
-        // questo è come una connection
+
         EntityManager entityManager = EntityManagerUtil.getEntityManager();
 
         try {
-            // questo è come il MyConnection.getConnection()
+
             entityManager.getTransaction().begin();
 
-            // uso l'injection per il dao
+
             appDAO.setEntityManager(entityManager);
 
-            // eseguo quello che realmente devo fare
+
             appDAO.update(appInstance);
 
             entityManager.getTransaction().commit();
@@ -78,18 +78,15 @@ public class AppServiceImpl implements AppService {
 
     @Override
     public void inserisciNuovo(App appInstance) throws Exception {
-        // questo è come una connection
+
         EntityManager entityManager = EntityManagerUtil.getEntityManager();
 
         try {
-            // questo è come il MyConnection.getConnection()
             entityManager.getTransaction().begin();
 
-            // uso l'injection per il dao
             appDAO.setEntityManager(entityManager);
 
-            // eseguo quello che realmente devo fare
-            appDAO.insert(appInstance);
+            entityManager.persist(entityManager.merge(appInstance));
 
             entityManager.getTransaction().commit();
         } catch (Exception e) {
@@ -103,17 +100,15 @@ public class AppServiceImpl implements AppService {
 
     @Override
     public void rimuovi(Long idApp) throws Exception {
-        // questo è come una connection
+
         EntityManager entityManager = EntityManagerUtil.getEntityManager();
 
         try {
-            // questo è come il MyConnection.getConnection()
+
             entityManager.getTransaction().begin();
 
-            // uso l'injection per il dao
             appDAO.setEntityManager(entityManager);
 
-            // eseguo quello che realmente devo fare
             appDAO.delete(idApp);
 
             entityManager.getTransaction().commit();

@@ -32,8 +32,7 @@ public class Smartphone {
     public Smartphone() {
     }
 
-    public Smartphone(Long id, String marca, String modello, Integer prezzo, String versioneOS) {
-        this.id = id;
+    public Smartphone(String marca, String modello, Integer prezzo, String versioneOS) {
         this.marca = marca;
         this.modello = modello;
         this.prezzo = prezzo;

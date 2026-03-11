@@ -32,8 +32,7 @@ public class App {
     public App() {
     }
 
-    public App(Long id, String nome, LocalDate dataInstallazione, LocalDate dataUltimoAggiornamento, String versione) {
-        this.id = id;
+    public App(String nome, LocalDate dataInstallazione, LocalDate dataUltimoAggiornamento, String versione) {
         this.nome = nome;
         this.dataInstallazione = dataInstallazione;
         this.dataUltimoAggiornamento = dataUltimoAggiornamento;
